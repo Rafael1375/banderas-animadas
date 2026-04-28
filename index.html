@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Banderas Animadas</title>
+
+<style>
+body {
+  background: radial-gradient(circle, #0f1a2b, #020617);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: Arial;
+  flex-wrap: wrap;
+}
+
+/* TARJETA MÁS GRANDE */
+.card {
+  background: #142033;
+  border-radius: 25px;
+  padding: 30px;
+  width: 320px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+}
+
+h2 {
+  color: #4cc9f0;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+/* CONTENEDOR MÁS ALTO */
+.contenedor {
+  height: 520px;
+  width: 100%;
+  background: #000;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* FRANJA MÁS GRUESA */
+.bandera {
+  width: 75px;
+  height: 100%;
+  border-radius: 18px;
+}
+
+/* ANIMACIÓN */
+@keyframes mover {
+  0%, 30% { background-position: 0 0; }
+  100% { background-position: 0 -200%; }
+}
+
+/* COLOMBIA */
+.bandera-colombia {
+  background: linear-gradient(to bottom,
+    yellow 0%, #ffe066 24%,
+    blue 26%, #1e90ff 37%,
+    red 39%, #ff4d4d 50%,
+    yellow 50%, #ffe066 74%,
+    blue 76%, #1e90ff 87%,
+    red 89%, #ff4d4d 100%
+  );
+  background-size: 100% 200%;
+  animation: mover 14s linear infinite;
+}
+
+/* AMAGÁ */
+.bandera-amaga {
+  background: linear-gradient(to bottom,
+    #008000 0%, #66cc66 23%,
+    #ffd700 25%, #ffe680 38%,
+    #ff0000 40%, #ff6666 50%,
+    #008000 50%, #66cc66 73%,
+    #ffd700 75%, #ffe680 88%,
+    #ff0000 90%, #ff6666 100%
+  );
+  background-size: 100% 200%;
+  animation: mover 14s linear infinite;
+}
+
+/* ANTIOQUIA */
+.bandera-antioquia {
+  background: linear-gradient(to bottom,
+    #ffffff 0%,
+    #f2f2f2 23%,
+    #008000 27%,
+    #33aa33 48%,
+    #ffffff 52%,
+    #f2f2f2 73%,
+    #008000 77%,
+    #33aa33 100%
+  );
+  background-size: 100% 200%;
+  animation: mover 14s linear infinite;
+}
+
+/* ===== MODO CELULAR (MUCHO MÁS GRANDE) ===== */
+@media (max-width: 768px) {
+
+  body {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .card {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .contenedor {
+    height: 75vh; /* ocupa casi toda la pantalla */
+  }
+
+  .bandera {
+    width: 90px; /* más gruesa */
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>Colombia</h2>
+  <div class="contenedor">
+    <div class="bandera bandera-colombia"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Amagá</h2>
+  <div class="contenedor">
+    <div class="bandera bandera-amaga"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Antioquia</h2>
+  <div class="contenedor">
+    <div class="bandera bandera-antioquia"></div>
+  </div>
+</div>
+
+</body>
+</html>
